@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import { getSortedNews } from '../../lib/news';
+
+const news = await getSortedNews();
+---
+
+<BaseLayout title="お知らせ" description="しおさい水産株式会社からのお知らせの一覧です。">
+  <PageHeader title="お知らせ" en="NEWS" />
+
+  <section class="section">
+    <div class="container">
+      <div class="card-grid">
+        {news.map((entry) => <NewsCard entry={entry} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

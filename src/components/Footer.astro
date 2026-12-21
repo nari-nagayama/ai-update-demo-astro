@@ -1,0 +1,14 @@
+---
+import { NAV, SITE } from '../lib/site';
+---
+
+<footer class="footer">
+  <div class="container">
+    <p class="footer__name">{SITE.name}</p>
+    <address class="footer__address">{SITE.zip} {SITE.address}<br />TEL {SITE.tel}</address>
+    <nav class="footer__nav" aria-label="フッターナビゲーション">
+      {NAV.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+    <p class="footer__copy">&copy; 2026 {SITE.name}（架空の会社のデモサイト）</p>
+  </div>
+</footer>

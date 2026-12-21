@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import about from '../assets/images/about.jpg';
+import product_nori from '../assets/images/product-nori.jpg';
+import product_wakame from '../assets/images/product-wakame.jpg';
+
+const BUSINESS = [
+  {
+    img: product_nori,
+    title: '海苔の養殖・加工',
+    text: '秋に種付けをし、冬から春にかけて摘み取った海苔を、自社工場で乾燥・焼き上げまで一貫して行っています。',
+    points: ['養殖から加工まで自社で一貫管理', '一番摘みを使った贈答用の商品も製造', '業務用（寿司店・弁当店向け）の大判にも対応'],
+  },
+  {
+    img: product_wakame,
+    title: 'わかめ・昆布の加工販売',
+    text: '地元の漁協から仕入れたわかめ・昆布を、湯通し・塩蔵・カットなど用途に合わせて加工しています。',
+    points: ['収穫当日の加工で鮮度を保持', '小売用の小袋から業務用の大袋まで対応', 'ご要望に合わせた規格での加工も相談可能'],
+  },
+  {
+    img: about,
+    title: '水産物の卸売',
+    text: '自社の商品に加えて、海辺市周辺で獲れた水産物を、市場・小売店・飲食店へお届けしています。',
+    points: ['市内の飲食店へは毎朝配送', '季節の水産物のご案内も承ります'],
+  },
+];
+---
+
+<BaseLayout title="事業紹介" description="しおさい水産株式会社の事業内容です。">
+  <PageHeader title="事業紹介" en="BUSINESS" />
+
+  <section class="section">
+    <div class="container business">
+      {
+        BUSINESS.map((b) => (
+          <article class="business__item">
+            <Image src={b.img} alt={b.title} class="business__img" />
+            <div>
+              <h2 class="business__title">{b.title}</h2>
+              <p>{b.text}</p>
+              <ul class="business__points">
+                {b.points.map((p) => <li>{p}</li>)}
+              </ul>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

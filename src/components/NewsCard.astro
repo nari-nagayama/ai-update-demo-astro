@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, isoDate } from '../lib/news';
+
+interface Props {
+  entry: CollectionEntry<'news'>;
+}
+
+const { entry } = Astro.props;
+const { title, date, category, thumbnail } = entry.data;
+---
+
+<article class="card">
+  <a href={`/news/${entry.id}/`} class="card__link">
+    <div class="card__thumb">
+      {thumbnail ? <Image src={thumbnail} alt="" width={600} /> : <span class="card__noimage">NO IMAGE</span>}
+    </div>
+    <div class="card__body">
+      <div class="card__meta"><time datetime={isoDate(date)}>{formatDate(date)}</time><span class="tag">{category}</span></div>
+      <h2 class="card__title">{title}</h2>
+    </div>
+  </a>
+</article>

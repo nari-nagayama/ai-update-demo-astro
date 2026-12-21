@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { SITE } from '../lib/site';
+import about from '../assets/images/about.jpg';
+
+const COMPANY = [
+  ['会社名', 'しおさい水産株式会社'],
+  ['設立', '1987年4月'],
+  ['代表者', '代表取締役　海野 太郎'],
+  ['資本金', '1,000万円'],
+  ['従業員数', '18名（2026年4月現在）'],
+  ['所在地', `${SITE.zip} ${SITE.address}`],
+  ['電話番号', SITE.tel],
+  ['事業内容', '海苔の養殖・加工・販売／わかめ・昆布の加工・販売／水産物の卸売'],
+  ['取引銀行', '〇〇銀行 海辺支店'],
+];
+
+const HISTORY = [
+  ['1987年', '海辺市しおさい町で海苔の養殖業として創業'],
+  ['1995年', '海苔の加工工場を新設し、焼きのりの製造を開始'],
+  ['2008年', 'わかめ・昆布の加工販売を開始'],
+  ['2019年', '加工工場を改修し、衛生管理の認証を取得'],
+  ['2026年', '新商品「焼きのり 極（きわみ）」を発売'],
+];
+---
+
+<BaseLayout title="会社概要" description="しおさい水産株式会社の会社概要・沿革です。">
+  <PageHeader title="会社概要" en="ABOUT US" />
+
+  <section class="section">
+    <div class="container message">
+      <Image src={about} alt="しおさい町の海" />
+      <div>
+        <h2 class="section__title"><span class="section__title-en">MESSAGE</span>代表あいさつ</h2>
+        <p>しおさい水産は1987年の創業以来、海辺市の海で海苔を育て、加工し、皆さまの食卓へお届けしてきました。</p>
+        <p>海の環境は年々変わっていますが、私たちは漁協や地域の皆さまと協力しながら、変わらない品質の商品づくりに取り組んでいます。</p>
+        <p>これからも、海の恵みをまっすぐお届けできる会社であり続けます。</p>
+        <p class="message__sign">代表取締役　海野 太郎</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container container--narrow">
+      <h2 class="section__title"><span class="section__title-en">COMPANY</span>会社情報</h2>
+      <table class="info-table">
+        {COMPANY.map(([k, v]) => <tr><th>{k}</th><td>{v}</td></tr>)}
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container--narrow">
+      <h2 class="section__title"><span class="section__title-en">HISTORY</span>沿革</h2>
+      <ol class="history">
+        {
+          HISTORY.map(([y, t]) => (
+            <li class="history__item"><span class="history__year">{y}</span><span>{t}</span></li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</BaseLayout>

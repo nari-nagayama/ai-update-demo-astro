@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsListItem from '../components/NewsListItem.astro';
+import { getSortedNews } from '../lib/news';
+import hero from '../assets/images/hero.jpg';
+import about from '../assets/images/about.jpg';
+import product_nori from '../assets/images/product-nori.jpg';
+import product_wakame from '../assets/images/product-wakame.jpg';
+import product_kombu from '../assets/images/product-kombu.jpg';
+
+const PRODUCTS = [
+  { img: product_nori, name: '焼きのり', text: '冬の海で育てた一番摘みの海苔を、自社工場で丁寧に焼き上げています。' },
+  { img: product_wakame, name: '湯通し塩蔵わかめ', text: '春に収穫したわかめを、その日のうちに湯通し・塩蔵。肉厚で歯ごたえのある食感です。' },
+  { img: product_kombu, name: '刻み昆布', text: '地元の漁師から仕入れた昆布を細かく刻みました。煮物やサラダに手軽に使えます。' },
+];
+
+const news = await getSortedNews(3);
+---
+
+<BaseLayout>
+  <section class="hero">
+    <Image src={hero} alt="" class="hero__img" loading="eager" />
+    <div class="hero__inner">
+      <div class="container">
+        <h1 class="hero__title">海の恵みを、<br />まっすぐ食卓へ。</h1>
+        <p class="hero__lead">海辺市の海で育てた海苔と海藻をお届けしています。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container intro">
+      <Image src={about} alt="しおさい町の海" class="intro__img" />
+      <div>
+        <h2 class="section__title"><span class="section__title-en">ABOUT</span>しおさい水産について</h2>
+        <p>1987年の創業以来、海苔の養殖から加工までを自社で一貫して行っています。わかめ・昆布の加工販売や、地元の水産物の卸売も手がけています。</p>
+        <p class="section__more"><a href="/about/" class="btn">会社概要を見る</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <h2 class="section__title"><span class="section__title-en">PRODUCTS</span>主な商品</h2>
+      <div class="product-grid">
+        {
+          PRODUCTS.map((p) => (
+            <article class="product-card">
+              <Image src={p.img} alt={p.name} class="product-card__img" />
+              <div class="product-card__body">
+                <h3 class="product-card__name">{p.name}</h3>
+                <p class="product-card__text">{p.text}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+      <p class="section__more"><a href="/services/" class="btn">事業紹介を見る</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container--narrow">
+      <h2 class="section__title"><span class="section__title-en">NEWS</span>お知らせ</h2>
+      <ul class="news-list">
+        {news.map((entry) => <NewsListItem entry={entry} />)}
+      </ul>
+      <p class="section__more"><a href="/news/" class="btn">お知らせ一覧</a></p>
+    </div>
+  </section>
+
+  <section class="section section--alt cta">
+    <div class="container">
+      <p class="cta__text">商品のお取り扱い・お見積もりのご相談はお気軽にどうぞ。</p>
+      <a href="/contact/" class="btn btn--accent">お問い合わせ</a>
+    </div>
+  </section>
+</BaseLayout>

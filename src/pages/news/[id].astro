@@ -1,0 +1,36 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, getSortedNews, isoDate } from '../../lib/news';
+
+export const getStaticPaths = (async () => {
+  const news = await getSortedNews();
+  return news.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  entry: CollectionEntry<'news'>;
+}
+
+const { entry } = Astro.props;
+const { title, date, category, thumbnail } = entry.data;
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={title} description={`${title}｜お知らせ`}>
+  <article class="section">
+    <div class="container container--narrow">
+      <header>
+        <div class="article__meta"><time datetime={isoDate(date)}>{formatDate(date)}</time><span class="tag">{category}</span></div>
+        <h1 class="article__title">{title}</h1>
+      </header>
+      {thumbnail && <Image src={thumbnail} alt="" width={1200} class="article__thumb" />}
+      <div class="article__body">
+        <Content />
+      </div>
+      <p class="article__back"><a href="/news/">← お知らせ一覧へ戻る</a></p>
+    </div>
+  </article>
+</BaseLayout>

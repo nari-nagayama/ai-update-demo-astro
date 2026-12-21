@@ -1,0 +1,12 @@
+---
+interface Props {
+  title: string;
+  en: string;
+}
+const { title, en } = Astro.props;
+---
+
+<div class="page-header">
+  <h1 class="page-header__title">{title}</h1>
+  <p class="page-header__en">{en}</p>
+</div>

@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { SITE } from '../lib/site';
+---
+
+<BaseLayout title="お問い合わせ" description="しおさい水産株式会社へのお問い合わせはこちらから。">
+  <PageHeader title="お問い合わせ" en="CONTACT" />
+
+  <section class="section">
+    <div class="container container--narrow">
+      <div class="contact-tel">
+        <p>お電話でのお問い合わせ</p>
+        <p class="contact-tel__number">TEL {SITE.tel}</p>
+        <p class="contact-tel__hours">{SITE.hours}</p>
+      </div>
+
+      {/* フォームの送信先は未設定（本番では独立した構成のフォームにつなぐ。送信データはサーバーに残さない） */}
+      <form class="form" action="#" method="post">
+        <div class="form__row">
+          <label class="form__label" for="company">会社名</label>
+          <input class="form__input" type="text" id="company" name="company" autocomplete="organization" />
+        </div>
+        <div class="form__row">
+          <label class="form__label" for="name">お名前<span class="form__required">必須</span></label>
+          <input class="form__input" type="text" id="name" name="name" autocomplete="name" required />
+        </div>
+        <div class="form__row">
+          <label class="form__label" for="email">メールアドレス<span class="form__required">必須</span></label>
+          <input class="form__input" type="email" id="email" name="email" autocomplete="email" required />
+        </div>
+        <div class="form__row">
+          <label class="form__label" for="type">お問い合わせの種類</label>
+          <select class="form__select" id="type" name="type">
+            <option>商品のお取り扱いについて</option>
+            <option>お見積もりについて</option>
+            <option>その他</option>
+          </select>
+        </div>
+        <div class="form__row">
+          <label class="form__label" for="message">お問い合わせ内容<span class="form__required">必須</span></label>
+          <textarea class="form__textarea" id="message" name="message" required></textarea>
+        </div>
+        <p class="form__note">ご入力いただいた個人情報は、お問い合わせへの回答のみに使用します。</p>
+        <div class="form__submit"><button type="submit" class="btn">送信する</button></div>
+      </form>
+    </div>
+  </section>
+</BaseLayout>

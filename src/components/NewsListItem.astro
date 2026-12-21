@@ -1,0 +1,18 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, isoDate } from '../lib/news';
+
+interface Props {
+  entry: CollectionEntry<'news'>;
+}
+
+const { entry } = Astro.props;
+const { title, date, category } = entry.data;
+---
+
+<li class="news-list__item">
+  <a href={`/news/${entry.id}/`} class="news-list__link">
+    <span class="news-list__meta"><time datetime={isoDate(date)}>{formatDate(date)}</time><span class="tag">{category}</span></span>
+    <span class="news-list__title">{title}</span>
+  </a>
+</li>
